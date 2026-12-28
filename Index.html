@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billique — Glodston Global Private Limited</title>
+  <meta name="description" content="Billique by Glodston Global Private Limited. Fast, offline-first billing with 1-Min Bill, English/Tamil/Hindi support, WhatsApp share, PNG export, and 80mm/A4 print." />
+  <meta name="keywords" content="Billique, Ballique, Glodston Bilk, Glodston Global Private Limited, billing app, invoice generator, thermal receipt, India" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Glodston Global Private Limited" />
+  <meta property="og:title" content="Billique | Glodston Global Private Limited" />
+  <meta property="og:description" content="3D web portal and instant offline billing utility by Glodston Global Private Limited." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      /* 60-30-10 Rule */
+      --silver-bg: #e9eef2;        /* 60% Bright Silver */
+      --silver-surface: #f4f7fa;
+      --silver-border: #cfd8e3;
+
+      --navy: #0b2545;             /* 30% Cyan Navy Blue */
+      --cyan-navy: #0e7490;
+      --navy-deep: #07192f;
+
+      --lime: #a3e635;             /* 10% Neon Pear Green */
+      --lime-glow: #84cc16;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(14, 116, 144, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(163, 230, 53, 0.16), transparent 35%),
+        linear-gradient(135deg, #f8fafc 0%, var(--silver-bg) 55%, #dce4ec 100%);
+      color: var(--navy);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(11, 37, 69, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--lime);
+      padding: 12px 5%;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 900; letter-spacing: 0.4px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(145deg, #102a43, #07192f);
+      border: 1.5px solid #d4af37;
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .brand-text span { display: block; font-size: 1.05rem; line-height: 1.1; }
+    .brand-text small { display: block; font-size: 0.62rem; color: #cbd5e1; font-weight: 600; letter-spacing: 0.6px; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-toggle {
+      display: flex; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 2px; border: 1px solid rgba(255,255,255,0.2);
+    }
+    .lang-btn {
+      background: transparent; color: #e2e8f0; border: none; padding: 5px 8px; font-size: 0.72rem; font-weight: 700; border-radius: 6px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--lime); color: var(--navy-deep); }
+
+    .nav-cta {
+      background: var(--lime); color: var(--navy-deep); text-decoration: none;
+      font-weight: 800; padding: 8px 14px; border-radius: 8px; font-size: 0.82rem;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: none;
+      box-shadow: 0 4px 14px rgba(163, 230, 53, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1120px; margin: 0 auto; padding: 48px 5% 32px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(11, 37, 69, 0.08); border: 1px solid rgba(14, 116, 144, 0.3);
+      color: var(--cyan-navy); padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.08; font-weight: 900; margin-bottom: 14px; color: var(--navy); }
+    h1 span { background: linear-gradient(90deg, var(--navy), var(--cyan-navy)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1rem; line-height: 1.6; color: #334155; margin-bottom: 24px; max-width: 520px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 800; font-size: 0.92rem;
+      border: none; cursor: pointer; text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-navy { background: linear-gradient(135deg, var(--navy), var(--cyan-navy)); color: #fff; box-shadow: 0 10px 22px rgba(11, 37, 69, 0.22); }
+    .btn-lime { background: var(--lime); color: var(--navy-deep); box-shadow: 0 10px 22px rgba(132, 204, 22, 0.3); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--silver-border); }
+
+    /* 3D Receipt Card */
+    .stage-3d { perspective: 1100px; display: flex; justify-content: center; }
+    .card-3d {
+      width: 100%; max-width: 360px; position: relative; overflow: hidden;
+      background: linear-gradient(160deg, #ffffff 0%, #eef3f7 100%);
+      border: 1px solid var(--silver-border); border-radius: 22px; padding: 22px;
+      transform-style: preserve-3d; transform: rotateY(-10deg) rotateX(6deg);
+      box-shadow: 20px 26px 46px rgba(11, 37, 69, 0.18), inset 0 1px 0 #fff;
+      transition: transform 0.3s ease;
+    }
+    .card-3d:hover { transform: rotateY(0deg) rotateX(0deg) translateY(-4px); }
+    .wm {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0.08; pointer-events: none; transform: rotate(-22deg); font-weight: 900; font-size: 1.6rem; letter-spacing: 3px; color: var(--navy);
+    }
+    .r-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #cbd5e1; font-size: 0.88rem; }
+    .r-total {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 14px;
+      padding: 12px 14px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 800;
+    }
+    .r-total span:last-child { color: var(--lime); font-size: 1.15rem; }
+
+    /* Features Grid */
+    .features {
+      max-width: 1120px; margin: 16px auto 32px; padding: 0 5%;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
+    }
+    .f-card {
+      background: var(--silver-surface); border: 1px solid var(--silver-border); border-top: 3px solid var(--cyan-navy);
+      border-radius: 16px; padding: 18px; box-shadow: 0 10px 20px rgba(11, 37, 69, 0.06);
+      cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .f-card:hover { transform: translateY(-4px); border-top-color: var(--lime-glow); }
+    .f-icon {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--navy); color: var(--lime);
+      display: grid; place-items: center; margin-bottom: 10px;
+    }
+    .f-card h3 { font-size: 1rem; margin-bottom: 6px; color: var(--navy); }
+    .f-card p { font-size: 0.86rem; color: #475569; line-height: 1.5; }
+
+    /* Working Billing App Section */
+    .app-wrap { max-width: 1120px; margin: 0 auto 56px; padding: 0 5%; }
+    .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .panel {
+      background: var(--silver-surface); border: 1px solid var(--silver-border);
+      border-radius: 20px; padding: 22px; box-shadow: 0 14px 30px rgba(11, 37, 69, 0.08);
+    }
+    .panel-title {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--silver-border);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    input {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--silver-border); border-radius: 8px;
+      background: #fff; color: var(--navy); font-size: 0.88rem;
+    }
+    .item-row { display: grid; grid-template-columns: 2fr 0.7fr 1fr auto; gap: 6px; margin-bottom: 8px; align-items: center; }
+    .del-btn { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 8px 10px; cursor: pointer; font-weight: 800; }
+
+    /* Printable Receipt Preview */
+    .receipt {
+      background: #fff; border: 1px solid var(--silver-border); border-radius: 16px; padding: 20px;
+      position: relative; overflow: hidden; box-shadow: 0 10px 24px rgba(11,37,69,0.08);
+    }
+    .rec-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--navy); padding-bottom: 10px; margin-bottom: 12px; gap: 8px; }
+    .rec-left { display: flex; align-items: center; gap: 8px; font-weight: 900; color: var(--navy); font-size: 0.95rem; }
+    .rec-right { text-align: right; font-size: 0.72rem; color: #475569; font-weight: 700; }
+    .rec-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; }
+    .rec-table th { text-align: left; border-bottom: 1px solid var(--navy); padding: 6px 2px; font-size: 0.75rem; color: var(--cyan-navy); }
+    .rec-table td { padding: 6px 2px; border-bottom: 1px dashed #cbd5e1; }
+    .rec-foot { margin-top: 14px; text-align: center; font-size: 0.76rem; color: #475569; border-top: 1px solid #cbd5e1; padding-top: 10px; }
+    .rec-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    footer {
+      background: var(--navy-deep); color: #cbd5e1; text-align: center;
+      padding: 22px 5%; font-size: 0.84rem; border-top: 2px solid var(--lime);
+    }
+    footer strong { color: #fff; }
+
+    @media (max-width: 860px) {
+      .hero, .app-grid { grid-template-columns: 1fr; }
+      .card-3d { transform: rotateY(0) rotateX(0); }
+    }
+    @media print {
+      header, .hero, .features, .app-editor, .rec-actions, footer { display: none !important; }
+      body { background: #fff !important; }
+      .app-wrap, .app-grid { display: block !important; margin: 0 !important; padding: 0 !important; }
+      .receipt { border: none !important; box-shadow: none !important; padding: 8px !important; }
+      body.print-80mm .receipt { width: 80mm !important; margin: 0 auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon" aria-label="Billique Logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-2-2-3 2V4a1 1 0 0 1 1-1Z" stroke="#d4af37" stroke-width="2" fill="rgba(212,175,55,0.12)"/>
+          <path d="m8.5 11.5 2.5 2.5 4.5-4.5" stroke="#a3e635" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span>Billique</span>
+        <small>GLODSTON GLOBAL PRIVATE LIMITED</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
+        <button class="lang-btn" onclick="setLang('ta', this)">தமிழ்</button>
+        <button class="lang-btn" onclick="setLang('hi', this)">हिन्दी</button>
+      </div>
+      <a class="nav-cta" href="#billing-app">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        <span data-i18n="openApp">Open App</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>
+        GLODSTON GLOBAL PRIVATE LIMITED
+      </div>
+      <h1 data-i18n="heroTitle">Smart 3D Billing with <span>Billique</span></h1>
+      <p data-i18n="heroDesc">
+        Create itemized bills in under 1 minute, toggle English / Tamil / Hindi, share on WhatsApp,
+        export watermarked PNG receipts, and print on 80mm thermal or A4 paper—offline and free.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-navy" href="#billing-app" data-i18n="startBilling">Start Billing Now</a>
+        <button class="btn btn-lime" onclick="quickFill(); document.getElementById('billing-app').scrollIntoView({behavior:'smooth'});" data-i18n="oneMinBtn">⚡ 1-Min Bill Demo</button>
+      </div>
+    </div>
+
+    <div class="stage-3d">
+      <div class="card-3d" id="tiltCard">
+        <div class="wm">BILLIQUE</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="color:#0b2545;">Billique</strong>
+          <span style="background:var(--lime);color:var(--navy-deep);font-size:0.7rem;font-weight:800;padding:3px 9px;border-radius:999px;">LIVE 3D</span>
+        </div>
+        <div class="r-row"><span>Invoice #</span><strong>BQ-2026-01</strong></div>
+        <div class="r-row"><span>Languages</span><strong>EN / தமிழ் / हिन्दी</strong></div>
+        <div class="r-row"><span>Print</span><strong>80mm &amp; A4</strong></div>
+        <div class="r-row"><span>Export</span><strong>PNG &amp; WhatsApp</strong></div>
+        <div class="r-total"><span>Status</span><span>READY</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Cards -->
+  <section class="features">
+    <div class="f-card" onclick="quickFill(); document.getElementById('billing-app').scrollIntoView({behavior:'smooth'});">
+      <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <h3 data-i18n="f1t">1-Minute Billing</h3>
+      <p data-i18n="f1d">Tap once to load a sample bill and calculate tax and totals instantly.</p>
+    </div>
+    <div class="f-card" onclick="printReceipt('80mm')">
+      <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg></div>
+      <h3 data-i18n="f2t">80mm &amp; A4 Print</h3>
+      <p data-i18n="f2d">One-tap print layouts formatted for thermal shop printers and A4 sheets.</p>
+    </div>
+    <div class="f-card" onclick="shareWhatsApp()">
+      <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+      <h3 data-i18n="f3t">WhatsApp Share</h3>
+      <p data-i18n="f3d">Send clean itemized receipts straight to your customer's WhatsApp number.</p>
+    </div>
+    <div class="f-card" onclick="exportPNG()">
+      <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
+      <h3 data-i18n="f4t">PNG Receipt Export</h3>
+      <p data-i18n="f4d">Download a high-contrast watermarked receipt image right to your phone.</p>
+    </div>
+  </section>
+
+  <!-- Live Billing App -->
+  <section class="app-wrap" id="billing-app">
+    <div class="app-grid">
+      <!-- Editor -->
+      <div class="panel app-editor">
+        <div class="panel-title">
+          <strong style="font-size:1.05rem;">Bill Editor</strong>
+          <button class="btn btn-lime" style="padding:7px 12px;font-size:0.8rem;" onclick="quickFill()">⚡ 1-Min Bill</button>
+        </div>
+
+        <div class="form-grid">
+          <div><label>Shop Name</label><input id="shopName" value="Glodston Mart" oninput="render()" /></div>
+          <div><label>Invoice #</label><input id="invNo" value="BQ-1001" oninput="render()" /></div>
+          <div><label>Customer Name</label><input id="custName" value="Walk-in Customer" oninput="render()" /></div>
+          <div><label>Customer WhatsApp</label><input id="custPhone" placeholder="919876543210" oninput="render()" /></div>
+          <div><label>Tax % (GST)</label><input id="taxPct" type="number" value="18" min="0" oninput="render()" /></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:0.86rem;">Line Items</strong>
+          <button class="btn btn-outline" style="padding:5px 10px;font-size:0.78rem;" onclick="addItem()">+ Add Item</button>
+        </div>
+        <div id="itemsContainer"></div>
+      </div>
+
+      <!-- Receipt Preview -->
+      <div class="panel">
+        <div class="receipt" id="receiptBox">
+          <div class="wm">BILLIQUE</div>
+          <div class="rec-head">
+            <div class="rec-left">
+              <div class="brand-icon" style="width:30px;height:30px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-2-2-3 2V4a1 1 0 0 1 1-1Z" stroke="#d4af37" stroke-width="2"/>
+                  <path d="m8.5 11.5 2.5 2.5 4.5-4.5" stroke="#a3e635" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span>Billique</span>
+            </div>
+            <div class="rec-right">Billique • Glodston Global Private Limited</div>
+          </div>
+
+          <div style="font-size:0.82rem;margin-bottom:8px;">
+            <div><strong id="pShop">Glodston Mart</strong></div>
+            <div>Invoice: <strong id="pInv">BQ-1001</strong> • Customer: <span id="pCust">Walk-in Customer</span></div>
+          </div>
+
+          <table class="rec-table">
+            <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th style="text-align:right;">Total</th></tr></thead>
+            <tbody id="pItems"></tbody>
+          </table>
+
+          <div style="font-size:0.85rem;text-align:right;line-height:1.7;">
+            <div>Subtotal: ₹<span id="pSub">0.00</span></div>
+            <div>Tax (<span id="pTaxPct">18</span>%): ₹<span id="pTax">0.00</span></div>
+            <div style="font-size:1.1rem;font-weight:900;color:var(--navy);">Grand Total: ₹<span id="pTotal">0.00</span></div>
+          </div>
+
+          <div class="rec-foot">
+            <div>Thank you</div>
+            <div><strong>Billique</strong> • Glodston Global Private Limited</div>
+          </div>
+        </div>
+
+        <div class="rec-actions">
+          <button class="btn btn-navy" style="padding:9px 12px;font-size:0.8rem;" onclick="shareWhatsApp()">WhatsApp</button>
+          <button class="btn btn-lime" style="padding:9px 12px;font-size:0.8rem;" onclick="exportPNG()">Save PNG</button>
+          <button class="btn btn-outline" style="padding:9px 12px;font-size:0.8rem;" onclick="printReceipt('80mm')">Print 80mm</button>
+          <button class="btn btn-outline" style="padding:9px 12px;font-size:0.8rem;" onclick="printReceipt('a4')">Print A4</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Billique</strong> • A product of <strong>Glodston Global Private Limited</strong>
+  </footer>
+
+  <script>
+    const i18n = {
+      en: {
+        openApp: "Open App",
+        heroTitle: "Smart 3D Billing with <span>Billique</span>",
+        heroDesc: "Create itemized bills in under 1 minute, toggle English / Tamil / Hindi, share on WhatsApp, export watermarked PNG receipts, and print on 80mm thermal or A4 paper—offline and free.",
+        startBilling: "Start Billing Now",
+        oneMinBtn: "⚡ 1-Min Bill Demo",
+        f1t: "1-Minute Billing", f1d: "Tap once to load a sample bill and calculate tax and totals instantly.",
+        f2t: "80mm & A4 Print", f2d: "One-tap print layouts formatted for thermal shop printers and A4 sheets.",
+        f3t: "WhatsApp Share", f3d: "Send clean itemized receipts straight to your customer's WhatsApp number.",
+        f4t: "PNG Receipt Export", f4d: "Download a high-contrast watermarked receipt image right to your phone."
+      },
+      ta: {
+        openApp: "ஆப் திற",
+        heroTitle: "<span>Billique</span> உடன் ஸ்மார்ட் 3D பில்லிங்",
+        heroDesc: "1 நிமிடத்திற்குள் பில் உருவாக்குங்கள். தமிழ் / ஆங்கிலம் / இந்தி, WhatsApp பகிர்வு, PNG பதிவிறக்கம் மற்றும் 80mm/A4 பிரிண்ட் வசதி.",
+        startBilling: "பில் தொடங்கு",
+        oneMinBtn: "⚡ 1-நிமிட பில்",
+        f1t: "1-நிமிட பில்லிங்", f1d: "ஒரே கிளிக்கில் மாதிரி பில் மற்றும் வரி கணக்கீடு.",
+        f2t: "80mm & A4 பிரிண்ட்", f2d: "கடை தெர்மல் பிரிண்டர் மற்றும் A4 தாளிற்கு ஏற்ற பிரிண்ட்.",
+        f3t: "WhatsApp பகிர்வு", f3d: "வாடிக்கையாளர் எண்ணிற்கு நேரடியாக பில் அனுப்பலாம்.",
+        f4t: "PNG பதிவிறக்கம்", f4d: "வாட்டர்மார்க் உடன் பில் படத்தை சேமிக்கலாம்."
+      },
+      hi: {
+        openApp: "ऐप खोलें",
+        heroTitle: "<span>Billique</span> के साथ स्मार्ट 3D बिलिंग",
+        heroDesc: "1 मिनट से कम समय में बिल बनाएं, WhatsApp पर शेयर करें, PNG डाउनलोड करें और 80mm/A4 प्रिंट निकालें।",
+        startBilling: "बिलिंग शुरू करें",
+        oneMinBtn: "⚡ 1-मिनट बिल",
+        f1t: "1-मिनट बिलिंग", f1d: "एक टैप में सैंपल बिल और टैक्स का तुरंत हिसाब।",
+        f2t: "80mm & A4 प्रिंट", f2d: "थर्मल प्रिंटर और A4 पेज के लिए आसान प्रिंट लेआउट।",
+        f3t: "WhatsApp शेयर", f3d: "ग्राहक के WhatsApp नंबर पर तुरंत बिल भेजें।",
+        f4t: "PNG रसीद एक्सपोर्ट", f4d: "वॉटरमार्क वाली बिल इमेज सीधे फोन में सेव करें।"
+      }
+    };
+
+    function setLang(code, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[code][key]) el.innerHTML = i18n[code][key];
+      });
+    }
+
+    let items = [{ name: "Wireless Mouse", qty: 1, price: 450 }];
+
+    function renderItemsEditor() {
+      const box = document.getElementById('itemsContainer');
+      box.innerHTML = '';
+      items.forEach((it, i) => {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML = `
+          <input value="${it.name}" placeholder="Item" oninput="items[${i}].name=this.value;render()">
+          <input type="number" min="1" value="${it.qty}" oninput="items[${i}].qty=+this.value||0;render()">
+          <input type="number" min="0" value="${it.price}" oninput="items[${i}].price=+this.value||0;render()">
+          <button class="del-btn" onclick="items.splice(${i},1);renderItemsEditor();render();">×</button>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function addItem() {
+      items.push({ name: "New Item", qty: 1, price: 100 });
+      renderItemsEditor();
+      render();
+    }
+
+    function quickFill() {
+      document.getElementById('shopName').value = "Glodston Super Store";
+      document.getElementById('invNo').value = "BQ-" + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('custName').value = "Arun Kumar";
+      document.getElementById('taxPct').value = 18;
+      items = [
+        { name: "USB-C Fast Charger", qty: 1, price: 699 },
+        { name: "Screen Protector", qty: 2, price: 150 }
+      ];
+      renderItemsEditor();
+      render();
+    }
+
+    function render() {
+      const shop = document.getElementById('shopName').value || "Shop";
+      const inv = document.getElementById('invNo').value || "BQ-001";
+      const cust = document.getElementById('custName').value || "Customer";
+      const taxPct = parseFloat(document.getElementById('taxPct').value) || 0;
+
+      document.getElementById('pShop').textContent = shop;
+      document.getElementById('pInv').textContent = inv;
+      document.getElementById('pCust').textContent = cust;
+      document.getElementById('pTaxPct').textContent = taxPct;
+
+      let sub = 0;
+      const tbody = document.getElementById('pItems');
+      tbody.innerHTML = '';
+      items.forEach(it => {
+        const line = (it.qty || 0) * (it.price || 0);
+        sub += line;
+        tbody.innerHTML += `<tr><td>${it.name}</td><td>${it.qty}</td><td>₹${it.price}</td><td style="text-align:right;">₹${line.toFixed(2)}</td></tr>`;
+      });
+
+      const tax = sub * (taxPct / 100);
+      const total = sub + tax;
+      document.getElementById('pSub').textContent = sub.toFixed(2);
+      document.getElementById('pTax').textContent = tax.toFixed(2);
+      document.getElementById('pTotal').textContent = total.toFixed(2);
+    }
+
+    function shareWhatsApp() {
+      const phone = document.getElementById('custPhone').value.replace(/\D/g, '');
+      const text = `Billique Receipt\nShop: ${document.getElementById('shopName').value}\nInvoice: ${document.getElementById('invNo').value}\nTotal: ₹${document.getElementById('pTotal').textContent}\nThank you — Glodston Global Private Limited`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function printReceipt(mode) {
+      document.body.classList.toggle('print-80mm', mode === '80mm');
+      window.print();
+    }
+
+    function exportPNG() {
+      const c = document.createElement('canvas');
+      c.width = 640; c.height = 460;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = 'rgba(11,37,69,0.06)';
+      ctx.font = 'bold 48px sans-serif'; ctx.textAlign = 'center';
+      ctx.save(); ctx.translate(320, 230); ctx.rotate(-0.35); ctx.fillText('BILLIQUE', 0, 0); ctx.restore();
+      ctx.fillStyle = '#0b2545'; ctx.textAlign = 'left'; ctx.font = 'bold 26px sans-serif';
+      ctx.fillText('Billique', 28, 46);
+      ctx.font = '14px sans-serif'; ctx.fillStyle = '#0e7490';
+      ctx.fillText('Glodston Global Private Limited', 28, 68);
+      ctx.fillStyle = '#1e293b'; ctx.font = '16px sans-serif';
+      ctx.fillText(`Shop: ${document.getElementById('shopName').value}`, 28, 110);
+      ctx.fillText(`Invoice: ${document.getElementById('invNo').value}`, 28, 136);
+      ctx.fillText(`Customer: ${document.getElementById('custName').value}`, 28, 162);
+      let y = 210;
+      items.forEach(it => {
+        ctx.fillText(`${it.name} x${it.qty} = ₹${(it.qty * it.price).toFixed(2)}`, 28, y);
+        y += 26;
+      });
+      ctx.fillStyle = '#0b2545'; ctx.font = 'bold 22px sans-serif';
+      ctx.fillText(`Grand Total: ₹${document.getElementById('pTotal').textContent}`, 28, y + 26);
+      ctx.font = '13px sans-serif'; ctx.fillStyle = '#475569';
+      ctx.fillText('Thank you • Billique', 28, 430);
+      const a = document.createElement('a');
+      a.download = `${document.getElementById('invNo').value || 'billique-receipt'}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+
+    // 3D Card Mouse Tilt
+    const card = document.getElementById('tiltCard');
+    if (card && window.matchMedia('(pointer: fine)').matches) {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 18}deg)`;
+      });
+      card.addEventListener('mouseleave', () => card.style.transform = 'rotateY(-10deg) rotateX(6deg)');
+    }
+
+    renderItemsEditor();
+    render();
+  </script>
+</body>
+</html>
